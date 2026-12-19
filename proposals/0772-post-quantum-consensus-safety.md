@@ -431,3 +431,15 @@ votes are only cast after replay.
 Check the exact PDA bytes after registration and key rotation. Verify that
 an unknown discriminant or an incorrect data length causes both the update
 and the VAT eligibility check to fail.
+
+Test a late proof across a key rotation. Activate voting in epoch `E` and
+provide authenticated records through `E + 3`. Give one vote account at
+least 60% of admitted stake in each epoch and keep the other accounts
+silent. Rotate its key effective in `E + 2`. Deliver direct proofs for
+blocks on one chain in order `E`, `E + 2`, then `E + 1`.
+
+Check that the verifier reports only through `E` while the proof for
+`E + 2` is pending. When the `E + 1` vote arrives, verify it with the old
+key and count the account's stake in both `E + 1` and `E + 2`. Check that
+the verifier can now report the block in `E + 2`. Repeat with the late
+vote signed by the new key and check that the gap remains.
